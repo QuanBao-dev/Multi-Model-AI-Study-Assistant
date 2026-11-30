@@ -108,13 +108,22 @@ public class StudyAssistantController {
      * Reads and validates the user's question, begins a new query, and starts
      * a request for each language-model strategy.
      * 
-     * Precondition: questionArea has been initialized
-     * Postcondition: If the question is blank, no request is started. Otherwise,
-     * the model begins a new query and one asynchronous request starts for each
-     * strategy.
+     * Precondition: questionArea and strategies have been initialized
+     * Postcondition: If the question is blank, an error message is displayed
+     * and no request is started. Otherwise, the model begins a new query and one
+     * asynchronous request is initiated for each strategy.
      */
     private void askModels() {
         String question = questionArea.getText().trim();
+
+        if (question.isBlank()) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Please enter a question.",
+                    "Input Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
 
         model.beginQuery(question);
 

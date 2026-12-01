@@ -6,20 +6,8 @@ import client.OllamaClient;
  * Strategy for generating responses with the Llama Ollama model.
  */
 public class LlamaStrategy extends AbstractLLMStrategy {
-
-    public static final String DISPLAY_NAME = "Llama";
-
-    public static final String MODEL_ID = "llama3.2:1b";
-
-    /**
-     * Returns the display name used by the user interface.
-     *
-     * @return "Llama"
-     */
-    @Override
-    public String getDisplayName() {
-        return DISPLAY_NAME;
-    }
+    private static final String DISPLAY_NAME = "Llama";
+    private static final String MODEL_ID = "llama3.2:1b";
 
     /**
      * Creates a Llama strategy using the shared Ollama client.

@@ -1,4 +1,28 @@
-This is a Multi-Model AI Study Assistant.
+# Multi-Model AI Study Assistant
+
+The Multi-Model AI Study Assistant is a Java Swing application that sends one study question to multiple Ollama language models. It displays each model's response, status, and response time in a separate panel.
+
+## Ollama Setup
+
+Install the models used by the application:
+
+```bash
+ollama pull llama3.2:1b
+ollama pull gemma3:1b
+ollama pull qwen3:1.7b
+```
+
+Start the Ollama server:
+
+```bash
+ollama serve
+```
+
+The application expects Ollama to be available at:
+
+```text
+http://localhost:11434
+```
 
 ## Build and test
 

@@ -1,3 +1,6 @@
 .vscode
 lib
 out
+.DS_Store
+src/ .DS_Store
+test-lib1

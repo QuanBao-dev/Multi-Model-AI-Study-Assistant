@@ -41,4 +41,7 @@ javac -d out/test -cp out/app:lib/junit.jar $(find test -name '*.java')
 
 # 3. Run the tests
 java -jar lib/junit.jar execute --class-path out/app:out/test --scan-class-path out/test
+
+# 4. Run the application
+java -cp out/app StudyAssistantApp
 ```

@@ -21,6 +21,7 @@ jobs:
     name: Compile and test
     runs-on: ubuntu-latest
     timeout-minutes: 10
+
     steps:
       - uses: actions/checkout@v7
 
@@ -29,29 +30,30 @@ jobs:
           distribution: temurin
           java-version: "25"
 
-      # The app is compiled without the tests, so it cannot depend on JUnit.
       - name: Compile app
         run: |
-          find src -name '*.java' -not -path 'src/tests/*' > app-sources.txt
+          mkdir -p out/app
+          find main -name '*.java' > app-sources.txt
           javac -d out/app @app-sources.txt
 
-      # lib/ is ignored by git, so the JUnit jar is downloaded here.
       - name: Download JUnit
-        if: hashFiles('src/tests/**/*.java') != ''
+        if: hashFiles('test/**/*.java') != ''
         run: |
           mkdir -p lib
           curl -sSfL --retry 3 -o lib/junit.jar \
             "https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/${JUNIT_VERSION}/junit-platform-console-standalone-${JUNIT_VERSION}.jar"
 
       - name: Compile tests
-        if: hashFiles('src/tests/**/*.java') != ''
+        if: hashFiles('test/**/*.java') != ''
         run: |
-          find src/tests -name '*.java' > test-sources.txt
-          javac -d out/test -cp out/app:lib/junit.jar @test-sources.txt
+          mkdir -p out/test
+          find test -name '*.java' > test-sources.txt
+          javac -d out/test \
+            -cp out/app:lib/junit.jar \
+            @test-sources.txt
 
-      # The runner has no display: a test that opens a Swing window fails here.
       - name: Run tests
-        if: hashFiles('src/tests/**/*.java') != ''
+        if: hashFiles('test/**/*.java') != ''
         run: |
           java -jar lib/junit.jar execute \
             --class-path out/app:out/test \
@@ -61,7 +63,11 @@ jobs:
             --disable-banner
 
       - name: Package jar
-        run: jar --create --file study-assistant.jar --main-class StudyAssistantApp -C out/app .
+        run: |
+          jar --create \
+            --file study-assistant.jar \
+            --main-class StudyAssistantApp \
+            -C out/app .
 
       - uses: actions/upload-artifact@v7
         with:
